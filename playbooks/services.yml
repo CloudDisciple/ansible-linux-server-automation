@@ -1,0 +1,12 @@
+---
+- name: Manage Linux services
+  hosts: linux_servers
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Ensure SSH service is running and enabled
+      ansible.builtin.systemd_service:
+        name: sshd
+        state: started
+        enabled: true

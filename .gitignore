@@ -1,0 +1,6 @@
+inventory/hosts.ini
+*.retry
+.vault_pass
+.vault-password
+.DS_Store
+

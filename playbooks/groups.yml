@@ -1,0 +1,18 @@
+---
+- name: Manage Linux groups and membership
+  hosts: linux_servers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create application administrators group
+      ansible.builtin.group:
+        name: appadmins
+        state: present
+
+    - name: Add appadmin to appadmins group
+      ansible.builtin.user:
+        name: appadmin
+        groups: appadmins
+        append: true
+        state: present

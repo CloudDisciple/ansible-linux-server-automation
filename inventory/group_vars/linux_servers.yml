@@ -1,0 +1,7 @@
+---
+app_user: appadmin
+app_group: appadmins
+app_directory: /opt/appdata
+app_config_directory: /etc/app
+app_config_file: app.conf
+app_directory_mode: '0750'

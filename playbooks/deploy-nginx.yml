@@ -1,0 +1,36 @@
+---
+- name: Deploy and configure NGINX
+  hosts: linux_servers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Install NGINX
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Deploy NGINX configuration
+      ansible.builtin.template:
+        src: ../templates/ansible-lab.conf.j2
+        dest: /etc/nginx/conf.d/ansible-lab.conf
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Reload NGINX
+
+    - name: Validate NGINX configuration
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Ensure NGINX is running and enabled
+      ansible.builtin.systemd_service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload NGINX
+      ansible.builtin.systemd_service:
+        name: nginx
+        state: reloaded

@@ -1,0 +1,14 @@
+---
+- name: Manage application directory permissions
+  hosts: linux_servers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create application data directory
+      ansible.builtin.file:
+        path: "{{ app_directory }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_group }}"
+        mode: "{{ app_directory_mode }}"

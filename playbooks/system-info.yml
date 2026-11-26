@@ -1,0 +1,13 @@
+---
+- name: Gather Linux system information
+  hosts: linux_servers
+  gather_facts: true
+
+  tasks:
+    - name: Display server hostname
+      ansible.builtin.debug:
+        var: ansible_facts["hostname"]
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        var: ansible_facts["distribution"]

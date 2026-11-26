@@ -1,0 +1,14 @@
+---
+- name: Manage Linux users
+  hosts: linux_servers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create application administrator
+      ansible.builtin.user:
+        name: appadmin
+        comment: Application Administrator
+        shell: /bin/bash
+        create_home: true
+        state: present

@@ -1,0 +1,22 @@
+---
+- name: Deploy application configuration
+  hosts: linux_servers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create application configuration directory
+      ansible.builtin.file:
+        path: /etc/app
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Deploy application configuration file
+      ansible.builtin.copy:
+        src: ../files/app.conf
+        dest: /etc/app/app.conf
+        owner: root
+        group: root
+        mode: '0644'
